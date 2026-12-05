@@ -53,7 +53,7 @@
     "@bencevans/jsdox": "0.4.11",
     "mocha": "12.0.3",
     "nock": "10.0.6",
-    "pre-commit": "1.2.2",
+    "pre-commit": "2.0.0",
     "standard": "17.1.2"
   },
   "pre-commit": [
