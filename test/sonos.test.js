@@ -560,6 +560,24 @@ describe('DeviceDiscovery', function () {
     })
   })
 
+  it('should not throw on a reply that mentions Sonos but has no SERVER model', function (done) {
+    const dgram = require('dgram')
+    const search = SONOS.DeviceDiscovery({ port: 0, address: '127.0.0.1' })
+    search.on('DeviceAvailable', function (device, model) {
+      assert.strictEqual(model, null)
+      search.destroy(function () {
+        done()
+      })
+    })
+    search.socket.on('listening', function () {
+      const client = dgram.createSocket('udp4')
+      const reply = Buffer.from('HTTP/1.1 200 OK\r\nST: urn:schemas-upnp-org:device:ZonePlayer:1\r\nUSN: uuid:RINCON_Sonos_1\r\n\r\n')
+      client.send(reply, 0, reply.length, search.socket.address().port, '127.0.0.1', function () {
+        client.close()
+      })
+    })
+  })
+
   it('should not emit a timeout event after search is stopped', function (done) {
     const search = SONOS.DeviceDiscovery({ timeout: 10 }, function (device, model) {})
 
